@@ -5,8 +5,9 @@
 ## Настройка
 
 1. Поместите [workflow](.github/workflows/ai-review.yml) и [демофункцию](demo/lookup.py) в ветку по умолчанию `main`. Включите GitHub Actions в базовом репозитории.
-2. В **Settings → Secrets and variables → Actions → Variables** создайте переменную репозитория `AI_REVIEWER_LOGIN` со значением `JeyzihnoException`. В **Secrets** добавьте `OPENAI_API_KEY` проекта OpenAI с доступной квотой для `gpt-5.4-mini`. Ключ вводится непосредственно в GitHub.
-3. Для демо пригласите коллегу через **Settings → Collaborators** и дождитесь принятия приглашения. Коллеге нужен доступ на запись для запроса ревью.
+2. Для публичного репозитория откройте **Settings → Actions → Policies**. Создайте политику в режиме **Active**, укажите путь `.github/workflows/ai-review.yml` и в **Restrict events** разрешите `pull_request_target`. Если GitHub блокирует это событие, запуск завершается с `startup_failure` до создания job. Причина видна в **Annotations** на странице запуска. После сохранения политики снимите и снова назначьте ревьюера в PR. [Документация GitHub о политиках Actions](https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution)
+3. В **Settings → Secrets and variables → Actions → Variables** создайте переменную репозитория `AI_REVIEWER_LOGIN` со значением `JeyzihnoException`. В **Secrets** добавьте `OPENAI_API_KEY` проекта OpenAI с доступной квотой для `gpt-5.4-mini`. Ключ вводится непосредственно в GitHub.
+4. Для демо пригласите коллегу через **Settings → Collaborators** и дождитесь принятия приглашения. Коллеге нужен доступ на запись для запроса ревью.
 
 ## Что исполняет GitHub
 
