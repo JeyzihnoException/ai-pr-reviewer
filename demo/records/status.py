@@ -1,2 +1,2 @@
 def lookup_status(record):
-    return {"label": record["status"]}
+    return record["status"]
