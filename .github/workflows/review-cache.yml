@@ -1,0 +1,35 @@
+name: Warm review snapshots
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: review-snapshot-cache
+  cancel-in-progress: false
+jobs:
+  warm:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: .github/reviewer
+          persist-credentials: false
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        id: objects
+        with:
+          path: ${{ runner.temp }}/review-objects.git
+          key: review-objects-v1-${{ github.sha }}
+          restore-keys: review-objects-v1-
+      - name: Prepare local Git snapshots
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/reviewer/snapshot.py
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        if: steps.objects.outputs.cache-hit != 'true'
+        with:
+          path: ${{ runner.temp }}/review-objects.git
+          key: review-objects-v1-${{ github.sha }}
